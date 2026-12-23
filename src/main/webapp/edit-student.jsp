@@ -4,56 +4,123 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Edit Student</title>
+    <title>Edit Student | StudentHub</title>
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/assets/css/style.css">
 </head>
 <body>
 
-    <h1>Edit Student</h1>
+<div class="app-layout">
 
-    <c:if test="${not empty error}">
-        <p style="color: red;">
-            <c:out value="${error}"/>
-        </p>
-    </c:if>
+    <jsp:include page="/WEB-INF/sidebar.jspf"/>
 
-    <form action="${pageContext.request.contextPath}/students/edit"
-          method="post">
+    <main class="main-content">
 
-        <input type="hidden" name="id"
-               value="<c:out value='${student.id}'/>">
+        <jsp:include page="/WEB-INF/topbar.jspf"/>
 
-        <p>
-            <label>Name:</label><br>
-            <input type="text" name="name"
-                   value="<c:out value='${student.name}'/>" required>
-        </p>
+        <section class="page-content">
 
-        <p>
-            <label>Email:</label><br>
-            <input type="email" name="email"
-                   value="<c:out value='${student.email}'/>" required>
-        </p>
+            <div class="page-heading">
+                <div>
+                    <h2>Edit Student</h2>
+                    <p>Update the student's information.</p>
+                </div>
+            </div>
 
-        <p>
-            <label>Phone:</label><br>
-            <input type="text" name="phone"
-                   value="<c:out value='${student.phone}'/>">
-        </p>
+            <div class="form-card">
 
-        <p>
-            <label>Course:</label><br>
-            <input type="text" name="course"
-                   value="<c:out value='${student.course}'/>" required>
-        </p>
+                <h3>Student Information</h3>
+                <p class="form-description">
+                    Editing student ID:
+                    <strong><c:out value="${student.id}"/></strong>
+                </p>
 
-        <button type="submit">Update Student</button>
-    </form>
+                <c:if test="${not empty error}">
+                    <div class="alert alert-error">
+                        <c:out value="${error}"/>
+                    </div>
+                </c:if>
 
-    <p>
-        <a href="${pageContext.request.contextPath}/students">
-            Back to Student List
-        </a>
-    </p>
+                <form action="${pageContext.request.contextPath}/students/edit"
+                      method="post">
+
+                    <input type="hidden"
+                           name="id"
+                           value="<c:out value='${student.id}'/>">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>
+                                Full Name <span class="required">*</span>
+                            </label>
+
+                            <input class="form-control"
+                                   type="text"
+                                   name="name"
+                                   value="<c:out value='${student.name}'/>"
+                                   maxlength="100"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                Email Address <span class="required">*</span>
+                            </label>
+
+                            <input class="form-control"
+                                   type="email"
+                                   name="email"
+                                   value="<c:out value='${student.email}'/>"
+                                   maxlength="150"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone Number</label>
+
+                            <input class="form-control"
+                                   type="tel"
+                                   name="phone"
+                                   value="<c:out value='${student.phone}'/>"
+                                   maxlength="15">
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                Course <span class="required">*</span>
+                            </label>
+
+                            <input class="form-control"
+                                   type="text"
+                                   name="course"
+                                   value="<c:out value='${student.course}'/>"
+                                   maxlength="100"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <a class="btn btn-secondary"
+                           href="${pageContext.request.contextPath}/students">
+                            Cancel
+                        </a>
+
+                        <button class="btn btn-primary" type="submit">
+                            Update Student
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+    </main>
+</div>
 
 </body>
 </html>

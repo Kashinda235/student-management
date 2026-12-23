@@ -1,0 +1,20 @@
+<aside class="sidebar">
+    <div class="brand">Student<span>Hub</span></div>
+
+    <div class="nav-label">Main Menu</div>
+
+    <a class="nav-link"
+       href="${pageContext.request.contextPath}/dashboard">
+        Dashboard
+    </a>
+
+    <a class="nav-link"
+       href="${pageContext.request.contextPath}/students">
+        Students
+    </a>
+
+    <a class="nav-link"
+       href="${pageContext.request.contextPath}/add-student.jsp">
+        Add Student
+    </a>
+</aside>

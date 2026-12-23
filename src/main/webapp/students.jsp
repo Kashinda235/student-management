@@ -4,67 +4,114 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Student List</title>
+    <title>Students | StudentHub</title>
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/assets/css/style.css">
 </head>
 <body>
 
-    <h1>Student Management System</h1>
+<div class="app-layout">
 
-    <p>
-        <a href="${pageContext.request.contextPath}/add-student.jsp">
-            Add New Student
-        </a>
-    </p>
+    <jsp:include page="/WEB-INF/sidebar.jspf"/>
 
-    <h2>All Students</h2>
+    <main class="main-content">
 
-    <c:choose>
-        <c:when test="${empty students}">
-            <p>No students found.</p>
-        </c:when>
+        <jsp:include page="/WEB-INF/topbar.jspf"/>
 
-        <c:otherwise>
-            <table border="1" cellpadding="8">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Name</th>
-                        <th>Email</th>
-                        <th>Phone</th>
-                        <th>Course</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
+        <section class="page-content">
 
-                <tbody>
-                    <c:forEach var="student" items="${students}">
-                        <tr>
-                            <td><c:out value="${student.id}"/></td>
-                            <td><c:out value="${student.name}"/></td>
-                            <td><c:out value="${student.email}"/></td>
-                            <td><c:out value="${student.phone}"/></td>
-                            <td><c:out value="${student.course}"/></td>
+            <div class="page-heading">
+                <div>
+                    <h2>Students</h2>
+                    <p>Manage all registered students.</p>
+                </div>
 
-                            <td>
-                                <a href="${pageContext.request.contextPath}/students/edit?id=${student.id}">
-                                    Edit
-                                </a>
+                <a class="btn btn-primary"
+                   href="${pageContext.request.contextPath}/add-student.jsp">
+                    + Add Student
+                </a>
+            </div>
 
-                                <form action="${pageContext.request.contextPath}/students/delete"
-                                    method="post"
-                                    style="display: inline;"
-                                    onsubmit="return confirm('Are you sure you want to delete this student?');">
+            <div class="panel">
 
-                                    <input type="hidden" name="id" value="${student.id}">
-                                    <button type="submit">Delete</button>
-                                </form>
-                            </td>
-                        </tr>
-                    </c:forEach>
-                </tbody>
-            </table>
-        </c:otherwise>
-    </c:choose>
+                <div class="panel-heading">
+                    <h3>All Students</h3>
+                    <small>
+                        Total: <c:out value="${students.size()}"/>
+                    </small>
+                </div>
+
+                <c:choose>
+                    <c:when test="${empty students}">
+                        <div class="empty-state">
+                            <p>No students found.</p>
+                            <a class="btn btn-primary"
+                               href="${pageContext.request.contextPath}/add-student.jsp">
+                                Add Student
+                            </a>
+                        </div>
+                    </c:when>
+
+                    <c:otherwise>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Course</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <c:forEach var="student" items="${students}">
+                                        <tr>
+                                            <td><c:out value="${student.id}"/></td>
+                                            <td><c:out value="${student.name}"/></td>
+                                            <td><c:out value="${student.email}"/></td>
+                                            <td><c:out value="${student.phone}"/></td>
+                                            <td><c:out value="${student.course}"/></td>
+
+                                            <td>
+                                                <div class="action-group">
+
+                                                    <a class="btn btn-secondary btn-small"
+                                                       href="${pageContext.request.contextPath}/students/edit?id=${student.id}">
+                                                        Edit
+                                                    </a>
+
+                                                    <form action="${pageContext.request.contextPath}/students/delete"
+                                                          method="post"
+                                                          onsubmit="return confirm('Delete this student?');">
+
+                                                        <input type="hidden"
+                                                               name="id"
+                                                               value="${student.id}">
+
+                                                        <button class="btn btn-danger btn-small"
+                                                                type="submit">
+                                                            Delete
+                                                        </button>
+                                                    </form>
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </c:forEach>
+                                </tbody>
+                            </table>
+                        </div>
+                    </c:otherwise>
+                </c:choose>
+
+            </div>
+
+        </section>
+    </main>
+</div>
 
 </body>
 </html>
