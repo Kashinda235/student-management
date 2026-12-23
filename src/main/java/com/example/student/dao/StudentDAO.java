@@ -66,4 +66,59 @@ public class StudentDAO {
 
         return students;
     }
+
+    public Student findById(long id) throws SQLException {
+        String sql = "SELECT id, name, email, phone, course, created_at "
+                + "FROM students WHERE id = ?";
+
+        try (Connection connection = DBConnection.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setLong(1, id);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    Student student = new Student();
+                    student.setId(resultSet.getLong("id"));
+                    student.setName(resultSet.getString("name"));
+                    student.setEmail(resultSet.getString("email"));
+                    student.setPhone(resultSet.getString("phone"));
+                    student.setCourse(resultSet.getString("course"));
+                    student.setCreatedAt(resultSet.getTimestamp("created_at"));
+
+                    return student;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    public void update(Student student) throws SQLException {
+        String sql = "UPDATE students SET name = ?, email = ?, "
+                + "phone = ?, course = ? WHERE id = ?";
+
+        try (Connection connection = DBConnection.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setString(1, student.getName());
+            statement.setString(2, student.getEmail());
+            statement.setString(3, student.getPhone());
+            statement.setString(4, student.getCourse());
+            statement.setLong(5, student.getId());
+
+            statement.executeUpdate();
+        }
+    }
+
+    public void delete(long id) throws SQLException {
+        String sql = "DELETE FROM students WHERE id = ?";
+
+        try (Connection connection = DBConnection.getConnection();
+            PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            statement.setLong(1, id);
+            statement.executeUpdate();
+        }
+    }
 }
