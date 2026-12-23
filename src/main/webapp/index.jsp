@@ -1,14 +1,24 @@
-<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <!DOCTYPE html>
 <html>
 <head>
     <title>Student Management System</title>
 </head>
 <body>
-    <h1>Student Management System</h1>
-    <p>Welcome to our Java Servlet and JSP application!</p>
-    <a href="${pageContext.request.contextPath}/hello">
-        Test Servlet
-    </a>
+
+    <h1>Welcome to Student Management System</h1>
+
+    <p>
+        <a href="${pageContext.request.contextPath}/students">
+            View Students
+        </a>
+    </p>
+
+    <p>
+        <a href="${pageContext.request.contextPath}/add-student.jsp">
+            Add New Student
+        </a>
+    </p>
+
 </body>
 </html>
